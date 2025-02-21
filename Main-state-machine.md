@@ -38,3 +38,56 @@ stateDiagram-v2
 
 ```
 
+The statemachine follows loosly a behavual desing pattern called state. But instead of objects for imnplementing a state it implements it with a private method in the  mainStateMachine class. This implementation provides the pros of the desing pattern without being overkill in the implementation. Below is a diagram of the mainStateMachine: 
+
+```mermaid
+classDiagram
+    class mainStateMachine{
+      -mainStateMachineStatus_t stateMachineStatus
+      -bool isSateMachineOn
+      +update() bool
+      +startStateMachine() bool
+      +stopStateMachine() bool
+      +getIsStateMachineOn() bool
+      +getStateMachineStatus() string
+
+      -convayorbeltStop() bool
+      -convayorbeltStart() bool
+      -GripperClose() bool
+      -GripperDown() bool
+      -GripperDownLeft() bool
+      -GripperLeft() bool
+      -GripperOpen() bool
+      -GripperRight() bool
+      -GripperUp() bool
+      -GripperUpLeft())bool
+      -RotateTable() bool
+      -Y10Back() bool
+      -Y10Out() bool
+      -Y2Out() bool
+      -Y3Out() bool
+    }
+
+```
+
+All private functions that are private are implementation of a state. The caller diagram for the functions looks like this: 
+
+```mermaid
+flowchart LR
+    u[update] --> convayorbeltStop
+    u --> convayorbeltStart
+    u --> GripperClose
+    u --> GripperDown
+    u --> GripperDownLeft
+    u --> GripperDownLeft
+    u --> GripperLeft
+    u --> GripperOpen
+    u --> GripperRight
+    u --> GripperUp
+    u --> GripperUpLeft
+    u --> RotateTable
+    u --> Y10Back
+    u --> Y10Out
+    u --> Y2Out
+    u --> Y3Out
+```
