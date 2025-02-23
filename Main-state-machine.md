@@ -1,3 +1,5 @@
+# Outline of the state machine
+ 
 The Main state machine is controlling the mashine in automatic mode.
 This diagram bellow shows how the state machine works. 
 
@@ -37,6 +39,8 @@ stateDiagram-v2
     if_state2 --> conveyorBeltStop: B5true and wait 10s
 
 ```
+
+# implemntation
 
 The statemachine follows loosly a behavual desing pattern called state. But instead of objects for imnplementing a state it implements it with a private method in the  mainStateMachine class. This implementation provides the pros of the desing pattern without being overkill in the implementation. Below is a diagram of the mainStateMachine: 
 
