@@ -5,3 +5,4 @@ This documentation is outlining the programming side of the project. Diagrams ar
 
 The documentation of classes are in UML (Unified Modeling Language) Here a link for an explanation of UML class diagrams: [UML class diagrams](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/).
 
+The reposetory for the ARDevice configuration file can be found in [this repsosetiory](https://github.com/Prodigg/SwissskillsARServer). 
