@@ -20,9 +20,8 @@ stateDiagram-v2
     GripperLeft(Y10) --> GripperDownLeft(Y8): B16 true
     GripperDownLeft(Y8) --> GripperOpen(Y9): wait 1s
     GripperOpen(Y9) --> GripperUpLeft(Y8): wait 1s
-    GripperUpLeft(Y8) --> GripperRight(Y10): wait 1s
-    GripperRight(Y10) --> Y10Out: B17 true
-    GripperRight(Y10) --> conveyorBeltStart(M1): B7 true
+    GripperUpLeft(Y8) --> Y10Out: wait 1s
+    GripperUpLeft(Y8) --> conveyorBeltStart(M1): B7 true and wait 1s
     Y10Out --> conveyorBeltStart(M1): wait 0.5s
     conveyorBeltStart(M1) --> Y1Back: B7 true
 
