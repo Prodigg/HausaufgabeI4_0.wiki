@@ -11,8 +11,8 @@ classDiagram
     ActorMovingTimeout "1" --* "1" TON
     ActorMovingTimeout "1" --* "1" TcAlarm
     ActorMovingTimeoutManager "1" --* "1..*" ActorMovingTimeout 
+    ActorMovingTimeoutManager "1" --* "1" TcMessage
     ErrorManager "1" --* "1" ActorMovingTimeoutManager
-    ErrorManager "1" --* "1" TcMessage
     
     class ErrorManager{
 
