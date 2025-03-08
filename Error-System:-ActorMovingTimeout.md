@@ -1,0 +1,28 @@
+# prupose
+
+The Actor moving timeout is a watchdog that will detect, when the Actor is movment is takeing to long.
+
+# class diagram
+
+In the Diagram bellow is documentet how the Actor Moving Timeout works.
+
+```mermaid
+classDiagram
+    ActorMovingTimeoutManager "1" --* "1..*" ActorMovingTimeout 
+    ErrorManager "1" --* "1" ActorMovingTimeoutManager
+    class ErrorManager{
+
+    }
+    class ActorMovingTimeoutManager{
+        
+    }
+    class ActorMovingTimeout{
+      +confirm()
+      +register()
+      +restet()
+      +update()
+    }
+
+```
+
+The ActorMovingTimeoutManager is for managing the objects. Form there the ActorMovingTimeoutManager is managed by the ErrorManager.
