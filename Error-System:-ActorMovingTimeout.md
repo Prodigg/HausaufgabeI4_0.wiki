@@ -8,6 +8,7 @@ In the Diagram bellow is documentet how the Actor Moving Timeout works.
 
 ```mermaid
 classDiagram
+    ActorMovingTimeout "1" --* "1" TcAlarm
     ActorMovingTimeoutManager "1" --* "1..*" ActorMovingTimeout 
     ErrorManager "1" --* "1" ActorMovingTimeoutManager
     class ErrorManager{
@@ -22,7 +23,9 @@ classDiagram
       +restet()
       +update()
     }
+    class TcAlarm{
 
+    }
 ```
 
 The ActorMovingTimeoutManager is for managing the objects. Form there the ActorMovingTimeoutManager is managed by the ErrorManager.
