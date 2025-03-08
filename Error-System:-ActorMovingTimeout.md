@@ -12,6 +12,7 @@ classDiagram
     ActorMovingTimeout "1" --* "1" TcAlarm
     ActorMovingTimeoutManager "1" --* "1..*" ActorMovingTimeout 
     ErrorManager "1" --* "1" ActorMovingTimeoutManager
+    ErrorManager "1" --* "1" TcMessage
     
     class ErrorManager{
 
@@ -28,6 +29,9 @@ classDiagram
     class TcAlarm{
 
     }
+    class TcMessage{
+
+    }
     class TON{
         +IN : BOOL
         +PT : TIME
@@ -35,7 +39,6 @@ classDiagram
         +ET : TIME
     }
 
-    
 ```
 
 The ActorMovingTimeoutManager is for managing the objects. Form there the ActorMovingTimeoutManager is managed by the ErrorManager.
