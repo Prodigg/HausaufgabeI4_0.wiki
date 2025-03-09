@@ -5,6 +5,8 @@ The Actor moving timeout is a watchdog that will detect, when the Actor is movme
 # class diagram
 
 In the Diagram bellow is documentet how the Actor Moving Timeout works.
+The diagram schows classes from PLC libaries, these aren't documented here because these documentations are avalable on the beckhoff infosys. Parameters are also not showed here in full extent for readabillity. 
+
 
 ```mermaid
 classDiagram
@@ -19,7 +21,11 @@ classDiagram
 
     }
     class ActorMovingTimeoutManager_t{
-        
+        clear() bool
+        confirmAll() bool
+        register() bool
+        resetAll() bool
+        update() bool
     }
     class ActorMovingTimeout_t{
       +confirm()
@@ -27,17 +33,17 @@ classDiagram
       +restet()
       +update()
     }
+    note for TcAlarm "From Tc3_EventLogger"
     class TcAlarm{
-
+       
     }
+    note for TcMessage "From Tc3_EventLogger"
     class TcMessage{
-
+   
     }
+    note for TON "From Tc2_Standard"
     class TON{
-        +IN : BOOL
-        +PT : TIME
-        +Q : BOOL
-        +ET : TIME
+        
     }
    
     class ActorMovingTimeoutEx_t{
@@ -47,7 +53,6 @@ classDiagram
         sensorPtr2 : POINTER TO BOOL
         sensorPtr3 : POINTER TO BOOL
     }
-
 ```
 
 The ActorMovingTimeoutManager is for managing the objects. Form there the ActorMovingTimeoutManager is managed by the ErrorManager.
