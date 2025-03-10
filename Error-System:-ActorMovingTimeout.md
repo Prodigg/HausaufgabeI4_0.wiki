@@ -10,9 +10,9 @@ The diagram schows classes from PLC libaries, these aren't documented here becau
 
 ```mermaid
 classDiagram
-    ActorMovingTimeout_t "1" --* "1" TON
-    ActorMovingTimeout_t "1" --* "1" TcAlarm
-    ActorMovingTimeoutEx_t "1" --* "1" ActorMovingTimeout_t 
+    GenericErrorWatchdog_t "1" --* "1" TON
+    GenericErrorWatchdog_t "1" --* "1" TcAlarm
+    ActorMovingTimeoutEx_t "1" --* "1" GenericErrorWatchdog_t 
     ActorMovingTimeoutManager_t "1" --* "1..*" ActorMovingTimeoutEx_t
     ActorMovingTimeoutManager_t "1" --* "1" TcMessage
     ErrorManager_t "1" --* "1" ActorMovingTimeoutManager_t
@@ -27,7 +27,7 @@ classDiagram
         resetAll() bool
         update() bool
     }
-    class ActorMovingTimeout_t{
+    class GenericErrorWatchdog_t{
       +confirm()
       +register()
       +restet()
