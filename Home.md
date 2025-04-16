@@ -32,3 +32,13 @@ These are the dependanies for running / dispalying the code on a PC. They are do
 - TF8040: TC3 Building Automation
 
 All the Licenses are Trial licanses that are valid for a week before they are renewed. 
+
+## Ports
+
+On the PLC, there are various web applications, each assigned to a specific port. Below is a brief overview of the most important ports.
+
+|Port|Purpose|
+|-|-|
+|2020|This is the port for accessing the HMI of the PLC|
+|1880|This is the Node-RED server|
+|8000|This is the file server for accessing the files for the AR device|
