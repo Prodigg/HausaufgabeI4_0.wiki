@@ -55,4 +55,4 @@ classDiagram
     }
 ```
 
-The ActorMovingTimeoutManager is for managing the objects. Form there the ActorMovingTimeoutManager is managed by the ErrorManager.
+The ActorMovingTimeoutManager is for managing the error objects. From there the ActorMovingTimeoutManager is managed by the ErrorManager.
