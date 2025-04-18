@@ -4,4 +4,4 @@
   <a href="#idtop">⬆️ Top</a>&nbsp;&emsp;&nbsp;|&nbsp;&emsp;
   <a href="https://github.com/Prodigg/HausaufgabeI4_0">Main Reposatory</a>&nbsp;&emsp;&nbsp;|&nbsp;&emsp;
   <a href="https://github.com/Prodigg/SwissskillsARServer">AR-Server</a>&nbsp;&emsp;&nbsp;|&nbsp;&emsp;
-  <a href="https://github.com/Prodigg/SwissskillsARServer/wiki">Home</a>
+  <a href="https://github.com/Prodigg/HausaufgabeI4_0/wiki">Home</a>
