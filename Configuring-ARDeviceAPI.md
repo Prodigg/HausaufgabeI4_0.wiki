@@ -1,8 +1,20 @@
 # Purpose
 
-This section outlines the prosses of adding a new input or output variable in the ARDeviceAPI_t
+This section outlines the prosses of adding a new input or output variable in the `ARDeviceAPI_t`.
 
 When code is described the `[...]` is used to symbolised other code that may be present but is irrelevant.
+
+# Options for configuration
+
+The ARDeviceAPI provides a way for the programm to communicate to the AR-Device. 
+
+When communicating **to** a AR-Device, an input is used. 
+
+When communicating **from** a AR-Devie, an output is used. 
+
+## Datatypes
+
+The ARDeviceAPI supports strings, numbers and bools.
 
 # adding a new input variable
 
@@ -10,7 +22,9 @@ To add a new input variable, the ARDeviceAPI_t class must be eddited. This is ve
 
 ## 1. add variable in VAR_INPUT
 
-This could look like this: 
+First a variable is added, this variable acts as an interface for setting the variable on the AR-Device. Change the data type of the variable to the desired type. 
+
+Example:
 ```TwinCAT 
 [...]
 VAR_INPUT
@@ -27,24 +41,19 @@ END_VAR
 [...]
 ```
 
-The new variable may be added inside the `VAR_INPUT` and `END_VAR`
-
-
 ## 2. add variable in VAR
 
-add a Variable in the `VAR` section of the ARDeviceAPI_t
+Add a Variable in the `VAR` section of the ARDeviceAPI_t. Use the same datatype as in step 1. 
+This vatriable is for detecting changes in the input variable. 
 
 >[!TIP]
-> use the folowing name for the variable for ease of use: 
+> Use the folowing nameing scheme for the variable: 
 > ``` 
 >_{name of vaiable}
 > ```
 > Where `{name of vaiable}` is replaced by the name of the variable in `VAR_INPUT`. 
->
-> It is also recomended to use a comment i
 
-This may look something like this:
-
+Example:
 ```TwinCAT 
 [...]
 VAR
@@ -63,16 +72,25 @@ END_VAR
 
 ## 3. add in sendData an attribute
 
-In the methode `sendData` add an attribute (`_WSRequestBiuilder.addAttributeBool(...)`) 
+In the methode `sendData` add an attribute. 
+There are differend methodes for eatch datatype. 
+
+|datatype|methode to use|
+|-|-|
+|bool|_WSRequestBiuilder.addAttributeBool(...)|
+|string|_WSRequestBiuilder.addAttributeString(...)|
+|number|_WSRequestBiuilder.addAttributeINT(...)|
+
+The parameters are for each datatype the same meaning: first the attribute key, after that the value. 
 
 >[!TIP]
-> It is recomendet for ease of use and debuggability to use as the attribute key the same name as used in the `INPUT_VAR` variable in step 1. 
+> It is recomendet to use as the attribute key the same name as used in the `INPUT_VAR` variable in step 1. 
 >
 > ```
 > _WSRequestBiuilder.addAttributeBool('lmpRunning', lmpRunning);
 > ```
 
-This may look something like this:
+Example:
 ```TwinCAT 
 [...]
 // add  attributes
@@ -89,9 +107,17 @@ _WSRequestBiuilder.addAttributeBool('displayQuittierung', displayQuittierung);
 > add these attributes in the `sendData` methode. 
 > `ARDeviceAPI_t.sendData()`
 
-## 4. add in sendData an update from the VAR_INPUT variable to the VAR variable
+## 4. update variables
 
-Add this in the `sendData` methode. 
+Add in `sendData` an update from the `VAR_INPUT` variable to the `VAR` variable
+
+when using the recomendet naming scheme, use the following template: 
+
+```TwinCAT 
+_{name of vaiable} := {name of vaiable};
+```
+
+replace the `{name of vaiable}` with the actual name of the input variable. 
 
 This lookes something like this: 
 ```TwinCAT 
@@ -128,7 +154,7 @@ The `{newState}` is replaced by the variable created in step 1.
 > ```
 > The `{variableName}` can be replaced by the variable name from step 1. 
 
-The code may look something like this: 
+Example: 
 ```TwinCAT 
 [...]
 // list all in parameters here
@@ -155,7 +181,9 @@ To add a new output variable, the ARDeviceAPI_t class must be eddited. This is v
 
 ## 1. add variable in VAR_OUTPUT
 
-This could look like this: 
+First a variable is added, this variable acts as an interface for reciving the variable on the AR-Device. Change the data type of the variable to the desired type. 
+
+Example: 
 ```TwinCAT 
 [...]
 VAR_OUTPUT
@@ -169,7 +197,7 @@ END_VAR
 
 Add a new if statement in the `checkKeyValue` methode (`ARDeviceAPI_t.checkKeyValue()`). 
 
-This may look something like this: 
+Example: 
 ```TwinCAT 
 IF keyValuePair.key = 'testOut' THEN
 	testOut := ConvertToBool(keyValuePair.value);
