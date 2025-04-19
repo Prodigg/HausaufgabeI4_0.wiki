@@ -1,12 +1,12 @@
 # overview
 
-The error system is responsible for monitoring all activities of the actors. It is a fully detached system from the code that controls the actors. Therefore, a malfunction in the code that controls the actors won't interfere with the machine's ability to detect problems.
+The error system monitors activities of actors. The error system is build as a sub system and separated from the actor controllers.
+The advantage of this is implementation is that control logic changes are not affecting the behavior of the error systemns wich improves the maintainebility of the system.
 
-Another advantage of this approach is that changes in the control logic of the actors won't affect the behavior of the error reporting systems.
+The error systems uses a public subscribe design pettern. The actor subscribes to the error system. By subscribing to the error system actors key variables (usually actors input and output parametres) are provided to the error system for error handling and processing. 
+Specific conditions are used to tirgger an error which is resulting in a stop of the machine.  
 
-These systems hook into strategic variables (mostly output and input variables for actors) to monitor the behavior of the actors. When a certain condition is met, an error will be triggered, causing the machine to stop.
-
-To hook into the variables pointers are used.
+The public subscribe implementaition utilizes pointers as a hook to provide access to the actors data. 
 
 # class diagram
 
@@ -142,16 +142,17 @@ classDiagram
 
 # watchdogs and timeouts
 
-The machine uses a watchdog and timeout system for each error. For the next part, it is important to understand how watchdogs work.
+To trigger errors the machine uses watchdogs to detect, if the system is still running and if system conditions (implemented by actors) are in range of specified parameters. 
+A watchdog is a timer which is conatantly reseted. If the timer is not reseted in an expected period of time, a timeout error is triggered. Additionally the wtachdock is checking if the provided parameters are meeting all specified conditions.
 
-A watchdog is, simply put, a timer that is constantly reset (fed). When a watchdog isn't reset (fed) after a certain amount of time, a timeout is triggered.
 
-# Explination
+# Implementation Details 
 
-The `ErrorManager_t` is a class for managing all errors. It is responsible for initializing all errors and provides interfaces for the rest of the program to interact with the error system. However, there is an exception: a system that hooks itself in and listens for errors directly in the `EventLogger`, thereby bypassing the `ErrorManager_t`. This system is the `ARDeviceErrorSystemLinker_t`, which is responsible for passing the state of errors to the AR device.
+The watchdog (`GenericErrorWatchdog_t`) is at the heart of the error system. It is the component that reports on errors. The `GenericErrorWatchdog_t` itself has a `register(...)` function, registering one error at a time. If `register` is called twice or more, the old parameters are overwritten. At this level, only the most basic functionalities are provided.
 
-The classes that are below the `ErrorManager_t` (`IOExpansionMessageErrorHandler_t`, `PrimitiveWatchdogManager_t`, `ActorStartMovingTimeoutManager_t`, `ActorMovingTimeoutManager_t`) are the managers for each error type. These monitor the state of the variables they are assigned to. These managers feed watchdogs if certain conditions are met.
+The class `ErrorManager_t` is responsible to manage all machine errors, which includes error initialization and providing an interfance to interact with t error system. Additionaly the watchdog provides an interface to the `ARDeviceErrorSystemLinker_t` which allows the AR system to directly read the events long and error messages for the AR visualization component. 
 
-The parameters for determining whether a watchdog is fed, as well as the watchdog itself, are stored in an array of structs. These structs (`PrimitiveWatchdogEx_t`, `ActorMovingTimeoutEx_t`, `ActorStartMovingTimeoutEx_t`) contain the watchdog (`GenericErrorWatchdog_t`).
+The classes `IOExpansionMessageErrorHandler_t`, `PrimitiveWatchdogManager_t`, `ActorStartMovingTimeoutManager_t`, `ActorMovingTimeoutManager_t` are used in the error manager to manage the different error types. Each of this classes are monitoring their specific variables.
 
-The watchdog (`GenericErrorWatchdog_t`) is at the heart of the error system—it is the component that will report an error. The `GenericErrorWatchdog_t` itself has a `register(...)` function, but it may only register one error at a time. If `register` is called twice or more, the old parameters are overwritten. At this level, only the most basic functionalities are provided.
+Error parameters are stored in an array of structs. These structs (`PrimitiveWatchdogEx_t`, `ActorMovingTimeoutEx_t`, `ActorStartMovingTimeoutEx_t`) are containing the watchdog (`GenericErrorWatchdog_t`) as well.
+
