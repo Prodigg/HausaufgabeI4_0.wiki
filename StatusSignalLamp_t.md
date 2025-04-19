@@ -17,7 +17,7 @@ class SingnalStatusLampComponent_t{
 StatusSignalLamp_t "1" --* "3" SingnalStatusLampComponent_t
 ``` 
 
-# division of functionality
+# Implementation
 
 The StatusSignalLamp_t is for coordinating a defined status that is displayed to the user.
 The SignalStatusLampComponent_t provides functionality like blinking to the individual lamps.
