@@ -1,7 +1,7 @@
-# Outline of the state machine
+# Overview
  
-The Main state machine is controlling the mashine in automatic mode.
-This diagram bellow shows how the state machine works. 
+The main state machine controls the machine in automatic mode.
+The diagram below shows how the state machine works.
 
 ```mermaid
 stateDiagram-v2
@@ -39,9 +39,9 @@ stateDiagram-v2
 
 ```
 
-# implemntation
+# Implentation
 
-The statemachine follows loosly a behavual desing pattern called state. But instead of objects for imnplementing a state it implements it with a private method in the  mainStateMachine class. This implementation provides the pros of the desing pattern without being overkill in the implementation. Below is a diagram of the mainStateMachine: 
+The state machine loosely follows a behavioral design pattern called "State." However, instead of using objects to implement a state, it is implemented with a private method in the `mainStateMachine` class. This implementation provides the benefits of the design pattern without being overkill in the implementation. Below is a diagram of the `mainStateMachine`:
 
 ```mermaid
 classDiagram
@@ -73,7 +73,7 @@ classDiagram
 
 ```
 
-All private functions that are private are implementation of a state. The caller diagram for the functions looks like this: 
+All private functions that are private are implementations of a state. The caller diagram for these functions looks like this:
 
 ```mermaid
 flowchart LR
