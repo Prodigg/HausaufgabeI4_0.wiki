@@ -34,7 +34,7 @@ For interfacing with actors on the IOExpantion the `IOExpantionHandler_t.setActo
 
 For interfacing with sensors on the IOExpantion the `IOExpantion_t.getSensor(...)` may be used. 
 
-## Communication
+<!-- ## Communication
 
 To get error messages from the IOExpantion the functions `IOExpantionHandler_t.subscribe(...)` may be used. With this function antoer part of the programm can subscribe to an specific message. If the message specified in the subscribe call is recived, the variable for the callback is set. 
 
@@ -61,7 +61,7 @@ packet-beta
 The number of arguments depends of the type of message.
 
 To identify the messages we use the `DiagCode` and the `TextID`.
-
+-->
 
 # Internal
 
@@ -81,26 +81,3 @@ For getting a bit following code is used:
 ```TwinCat3
 convertByteBit := TO_BOOL(( byteVal AND (SHL(1, offset ))));
 ``` 
-
-## comunication 
-
-To read and check the messages from the IOExpantion we use following statemachine: 
-
-```mermaid
-stateDiagram-v2
-
-    state if_state <<choice>>
-    state if_state2 <<choice>>
-    state "Read Newest Message Index" as ReadNewestMessageIndex
-    state "Read Message" as ReadMessage
-    [*] --> ReadNewestMessageIndex
-    ReadNewestMessageIndex --> if_state
-    note left of if_state : lastMessage = newestMessage
-    if_state --> ReadNewestMessageIndex: yes
-    if_state --> ReadMessage: no
-    ReadMessage --> if_state2
-    note left of if_state2 : lastMessage = newestMessage
-    if_state2 --> ReadMessage: no
-    if_state2 --> [*]: yes
-```
-
