@@ -1,11 +1,11 @@
 # Purpose 
-The IOExpantionHandler is the main object for handeling communication between the PLC and [IMPACT67 Pro EC DIO8 IO8 M12L 5P](https://shop.murrelektronik.com/en/I-O-Systems/Impact67/IMPACT67-Pro-EC-DIO8-IOL8-M12L-5P-54632.html). 
+The IOExpansionHandler is the main object for handling communication between the PLC and the [IMPACT67 Pro EC DIO8 IO8 M12L 5P](https://shop.murrelektronik.com/en/I-O-Systems/Impact67/IMPACT67-Pro-EC-DIO8-IOL8-M12L-5P-54632.html).
 
-The IOExpantion (short for [IMPACT67 Pro EC DIO8 IO8 M12L 5P](https://shop.murrelektronik.com/en/I-O-Systems/Impact67/IMPACT67-Pro-EC-DIO8-IOL8-M12L-5P-54632.html)) is the main IO Device appart from the EtherCAT IO-Cards from Beckhoff. 
+The IOExpansion (short for [IMPACT67 Pro EC DIO8 IO8 M12L 5P](https://shop.murrelektronik.com/en/I-O-Systems/Impact67/IMPACT67-Pro-EC-DIO8-IOL8-M12L-5P-54632.html)) is the main IO device, apart from the EtherCAT IO cards from Beckhoff.
 
 # Overview
 
-The following diagram displays how the IOExpantionHandler_t is implemented: 
+The following diagram displays how the IOExpansionHandler_t is implemented:
 
 ```mermaid
 classDiagram
@@ -30,9 +30,9 @@ classDiagram
 
 ## Sensors
 
-For interfacing with actors on the IOExpantion the `IOExpantionHandler_t.setActor(...)` and `IOExpantionHandler_t.getActor(...)` may be used. 
+To interface with actors on the IOExpansion, the `IOExpansionHandler_t.setActor(...)` and `IOExpansionHandler_t.getActor(...)` methods may be used.
 
-For interfacing with sensors on the IOExpantion the `IOExpantion_t.getSensor(...)` may be used. 
+To interface with sensors on the IOExpansion, the `IOExpansion_t.getSensor(...)` method may be used.
 
 <!-- ## Communication
 
@@ -63,20 +63,18 @@ The number of arguments depends of the type of message.
 To identify the messages we use the `DiagCode` and the `TextID`.
 -->
 
-# Internal
+#Read And Write Bits
 
-## Bit manipulations
+To set the bits in the IOExpansion, we use bit shifting.
 
-For setting the bits in the IOExpantion we use a bit of bitshifting. 
-
-For setting the bits the following code is used: 
+The following code is used to set the bits:
 
 ```TwinCat3
 tmpByte := (NOT SHL(1, offset)) AND byteVal^;
 byteVal^ := TO_BYTE(SHL(TO_INT(value), offset)) OR tmpByte;
 ``` 
 
-For getting a bit following code is used: 
+The following code is used to get a bit:
 
 ```TwinCat3
 convertByteBit := TO_BOOL(( byteVal AND (SHL(1, offset ))));
